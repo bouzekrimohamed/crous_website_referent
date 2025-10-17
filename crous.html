@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réseau des Référents Étudiants - CROUS Paris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS intégré avec couleurs plus sympas : ajouté des accents bleus et verts pour varier, gradients pour modernité */
+        :root {
+            --primary: #C3002F; /* Rouge CROUS principal */
+            --secondary: #007BFF; /* Bleu sympa pour accents */
+            --accent: #28A745; /* Vert pour succès/confirmation */
+            --white: #FFFFFF;
+            --light-gray: #F6F6F6;
+            --dark-gray: #6C757D; /* Gris plus doux */
+            --black: #1A1A1A;
+            --text: var(--black);
+            --bg: var(--white);
+        }
+
+        body.dark-mode {
+            --text: var(--white);
+            --bg: #121212;
+            --light-gray: #333;
+            --primary: #E63946; /* Rouge plus clair en mode sombre */
+            --secondary: #4DABF7;
+            --accent: #51CF66;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header .banner {
+            background: linear-gradient(to right, var(--primary), var(--secondary)); /* Gradient pour plus de sympa */
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 150px; /* Agrandi un peu pour mieux voir */
+            margin-right: 20px;
+        }
+
+        nav {
+            background: var(--light-gray);
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Ombre légère pour style moderne */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        #dark-mode-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            color: var(--text);
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px; /* Espacement plus grand pour aération */
+        }
+
+        .buttons button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 1em;
+            border-radius: 8px; /* Coins plus arrondis pour look sympa */
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Ombre pour effet bouton 3D */
+        }
+
+        .buttons button:hover {
+            background: #a00027; /* Rouge plus foncé */
+            transform: scale(1.05); /* Légère animation zoom */
+        }
+
+        /* Boutons secondaires avec couleurs variées si besoin */
+        .buttons button.secondary {
+            background: var(--secondary);
+        }
+
+        .buttons button.secondary:hover {
+            background: #0056b3;
+        }
+
+        .step {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--dark-gray);
+            border-radius: 5px;
+            background: var(--light-gray);
+        }
+
+        button[type="button"] {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-right: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        button[type="button"]:hover {
+            background: #0056b3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #confirmation {
+            background: var(--accent); /* Vert pour confirmation sympa */
+            color: var(--white);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        footer {
+            background: var(--light-gray);
+            text-align: center;
+            padding: 15px;
+            width: 100%;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Styles pour la page équipe */
+        .referent {
+            border: 1px solid var(--light-gray);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: var(--light-gray);
+            text-align: center;
+        }
+
+        .portrait {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        #search {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="banner">
+            <img src="logo.png" alt="Logo CROUS Paris" class="logo"> <!-- Remplacé par ton logo.png -->
+            <h1>Réseau des Référents Étudiants du CROUS de Paris</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#team">Équipe des Référents</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#news">Actualités</a></li>
+            </ul>
+            <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil">
+            <section id="presentation">
+                <h2>Le rôle des référents étudiants</h2>
+                <p>Les référents étudiants du CROUS de Paris sont là pour vous accompagner au quotidien : signaler des problèmes, proposer des activités, et plus encore. Nous veillons à un cadre de vie agréable dans vos résidences universitaires.</p>
+            </section>
+
+            <section id="services">
+                <h2>Nos services</h2>
+                <div class="buttons">
+                    <button onclick="startForm('ticket')"><i class="fas fa-ticket-alt"></i> Déclarer un problème / ticket</button>
+                    <button onclick="startForm('activite')"><i class="fas fa-calendar-check"></i> Proposer une activité</button>
+                    <button onclick="startForm('malaise')"><i class="fas fa-heartbeat"></i> Signaler un malaise</button>
+                    <button onclick="startForm('voisinage')"><i class="fas fa-users"></i> Problème de voisinage</button>
+                    <button onclick="startForm('rendezvous')"><i class="fas fa-handshake"></i> Demande de rendez-vous</button>
+                    <!-- Ajouté quelques boutons supplémentaires sans en mettre "bcp" (beaucoup) : un pour FAQ rapide et un pour contact direct -->
+                    <button class="secondary" onclick="document.querySelector('#faq').scrollIntoView({behavior: 'smooth'})"><i class="fas fa-question-circle"></i> Accéder à la FAQ</button>
+                    <button class="secondary" onclick="window.location.href='mailto:support@crous-paris.fr'"><i class="fas fa-envelope"></i> Contact général</button>
+                </div>
+            </section>
+
+            <section id="form-section" class="hidden">
+                <h2>Formulaire de demande</h2>
+                <form id="dynamic-form">
+                    <!-- Étape 1: Arrondissement -->
+                    <div class="step" id="step1">
+                        <label for="arrondissement">Sélectionnez l'arrondissement :</label>
+                        <select id="arrondissement" onchange="loadResidences()">
+                            <option value="">Choisissez...</option>
+                        </select>
+                        <button type="button" onclick="nextStep(1)">Suivant</button>
+                    </div>
+
+                    <!-- Étape 2: Résidence -->
+                    <div class="step hidden" id="step2">
+                        <label for="residence">Sélectionnez la résidence :</label>
+                        <select id="residence">
+                            <option value="">Choisissez...</option>
+                        </select>
+                        <button type="button" onclick="prevStep(2)">Précédent</button>
+                        <button type="button" onclick="nextStep(2)">Suivant</button>
+                    </div>
+
+                    <!-- Étape 3: Type (pré-sélectionné) -->
+                    <div class="step hidden" id="step3">
+                        <label>Type de demande :</label>
+                        <p id="type-selected"></p>
+                        <button type="button" onclick="prevStep(3)">Précédent</button>
+                        <button type="button" onclick="nextStep(3)">Suivant</button>
+                    </div>
+
+                    <!-- Étape 4: Infos personnelles -->
+                    <div class="step hidden" id="step4">
+                        <label for="nom">Nom :</label>
+                        <input type="text" id="nom" required>
+                        <label for="prenom">Prénom :</label>
+                        <input type="text" id="prenom" required>
+                        <label for="email">E-mail :</label>
+                        <input type="email" id="email" required>
+                        <label for="description">Description :</label>
+                        <textarea id="description" required></textarea>
+                        <button type="button" onclick="prevStep(4)">Précédent</button>
+                        <button type="button" onclick="nextStep(4)">Suivant</button>
+                    </div>
+
+                    <!-- Étape 5: Validation -->
+                    <div class="step hidden" id="step5">
+                        <p>Vérifiez vos informations :</p>
+                        <div id="summary"></div>
+                        <button type="button" onclick="prevStep(5)">Précédent</button>
+                        <button type="button" onclick="submitForm()">Envoyer</button>
+                    </div>
+                </form>
+                <div id="confirmation" class="hidden">
+                    <p>Votre demande est en cours d'envoi via votre client e-mail...</p>
+                </div>
+            </section>
+        </section>
+
+        <section id="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Comment contacter son référent ?</summary>
+                <p>Utilisez le formulaire ci-dessus pour sélectionner votre résidence et envoyer un message directement.</p>
+            </details>
+            <details>
+                <summary>Que faire en cas d'urgence ?</summary>
+                <p>Pour les urgences, contactez directement les services CROUS ou les autorités compétentes.</p>
+            </details>
+            <!-- Ajoute plus de FAQ si besoin -->
+        </section>
+
+        <section id="news">
+            <h2>Actualités et événements</h2>
+            <article>
+                <h3>Événement à venir</h3>
+                <p>Description d'un événement. Édite ce contenu statique.</p>
+            </article>
+            <!-- Ajoute plus d'articles -->
+        </section>
+
+        <section id="team">
+            <h2>Équipe des Référents</h2>
+            <input type="text" id="search" placeholder="Rechercher une résidence..." oninput="searchReferents()">
+            <div id="referents-list">
+                <!-- Suppression de la duplication ; garde une seule instance -->
+                <div class="referent">
+                    <img src="https://via.placeholder.com/150" alt="Mohamed Bouzekri" class="portrait"> <!-- Remplace par ta photo réelle -->
+                    <h3>Mohamed Bouzekri</h3>
+                    <p>Résidences: Andrée Chédid, Romy Schneider, Philippe de Girard 1, 2 et 3</p>
+                    <p>Contact: <a href="mailto:med7e9@gmail.com">med7e9@gmail.com</a></p>
+                </div>
+                <!-- Ajoute d'autres référents ici si besoin -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Mentions légales | <a href="https://www.crous-paris.fr">CROUS Paris</a> | <a href="https://www.lokaviz.fr">Lokaviz</a> | <a href="https://www.messervices.etudiant.gouv.fr">MesServices.etudiant.gouv.fr</a></p>
+        <button onclick="window.location.href='mailto:support@crous-paris.fr'">Contact</button>
+    </footer>
+
+    <script>
+        // JavaScript intégré
+
+        // Données des résidences par arrondissement
+        const residencesByArr = {
+            "5": ["Hostater"],
+            "6": ["Bonaparte"],
+            "11": ["Bastille", "Fontaine au Roi 1", "Fontaine au Roi 2"],
+            "12": ["Cîteaux"],
+            "13": ["Amiral Mouchez", "Chevaleret", "Choisy", "Julie Daubié", "Louise Bourgeois", "Romy Schneider", "Porte de Vanves"],
+            "14": ["Alésia", "Dareau", "Jourdan", "Porte de Vanves"],
+            "15": ["Avia", "Convention", "Vaugirard"],
+            "17": ["Martin Luther King"],
+            "18": ["Andrée Chédid", "Champolion 2 / Championnet", "Francis de Croisset", "Goutte d’Or", "Laghouat", "Ornano 1", "Ornano 2", "Poissonniers", "Poulet", "Romy Schneider", "Pajol 1", "Pajol 2", "Philippe de Girard 1", "Philippe de Girard 2", "Philippe de Girard 3"],
+            "19": ["Argonne", "Aubervilliers", "Indochine", "Mouzaïa", "Rosa Parks", "Thionville", "Lunéville"],
+            "20": ["Cour des Noues", "Frères Flavien", "Frères Goncourt", "Ménilmontant 1", "Ménilmontant 2", "Michel de Bourges", "Bisson", "Cascades", "Les Haies"]
+        };
+
+        // Référents e-mails (éditable)
+        const referents = {
+            "Andrée Chédid": "med7e9@gmail.com",
+            "Romy Schneider": "med7e9@gmail.com",
+            "Philippe de Girard 1": "med7e9@gmail.com",
+            "Philippe de Girard 2": "med7e9@gmail.com",
+            "Philippe de Girard 3": "med7e9@gmail.com",
+            "Martin Luther King": "referent_mlk@crous.fr",
+            // Ajoute les autres ici, ex. : "Autre Résidence": "email@example.com"
+        };
+
+        const defaultEmail = "support@crous-paris.fr"; // Fallback si non trouvé
+
+        let currentType = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Charger arrondissements
+            const arrSelect = document.getElementById('arrondissement');
+            Object.keys(residencesByArr).forEach(arr => {
+                const option = document.createElement('option');
+                option.value = arr;
+                option.textContent = `${arr}ᵉ`;
+                arrSelect.appendChild(option);
+            });
+
+            // Dark mode toggle
+            document.getElementById('dark-mode-toggle').addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+            });
+
+            // Navigation (scroll smooth)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+
+        function startForm(type) {
+            currentType = type;
+            document.getElementById('form-section').classList.remove('hidden');
+            document.getElementById('type-selected').textContent = getTypeLabel(type);
+            resetForm();
+            showStep(1);
+            window.scrollTo({ top: document.getElementById('form-section').offsetTop, behavior: 'smooth' }); // Scroll vers le formulaire
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                'ticket': 'Déclarer un problème / ticket',
+                'activite': 'Proposer une activité',
+                'malaise': 'Signaler un malaise',
+                'voisinage': 'Problème de voisinage',
+                'rendezvous': 'Demande de rendez-vous'
+            };
+            return labels[type] || 'Type inconnu';
+        }
+
+        function loadResidences() {
+            const arr = document.getElementById('arrondissement').value;
+            const resSelect = document.getElementById('residence');
+            resSelect.innerHTML = '<option value="">Choisissez...</option>';
+            if (arr && residencesByArr[arr]) {
+                residencesByArr[arr].forEach(res => {
+                    const option = document.createElement('option');
+                    option.value = res;
+                    option.textContent = res;
+                    resSelect.appendChild(option);
+                });
+            }
+        }
+
+        function nextStep(step) {
+            if (validateStep(step)) {
+                if (step === 4) {
+                    updateSummary();
+                }
+                showStep(step + 1);
+            }
+        }
+
+        function prevStep(step) {
+            showStep(step - 1);
+        }
+
+        function showStep(step) {
+            for (let i = 1; i <= 5; i++) {
+                const stepEl = document.getElementById(`step${i}`);
+                if (stepEl) stepEl.classList.add('hidden');
+            }
+            const currentStep = document.getElementById(`step${step}`);
+            if (currentStep) currentStep.classList.remove('hidden');
+        }
+
+        function validateStep(step) {
+            // Validations basiques
+            if (step === 1 && !document.getElementById('arrondissement').value) {
+                alert('Veuillez sélectionner un arrondissement.');
+                return false;
+            }
+            if (step === 2 && !document.getElementById('residence').value) {
+                alert('Veuillez sélectionner une résidence.');
+                return false;
+            }
+            if (step === 4) {
+                const nom = document.getElementById('nom').value;
+                const prenom = document.getElementById('prenom').value;
+                const email = document.getElementById('email').value;
+                const desc = document.getElementById('description').value;
+                if (!nom || !prenom || !email || !desc) {
+                    alert('Veuillez remplir tous les champs.');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function resetForm() {
+            document.getElementById('dynamic-form').reset();
+            document.getElementById('confirmation').classList.add('hidden');
+            loadResidences(); // Reset residences
+        }
+
+        function updateSummary() {
+            const arr = document.getElementById('arrondissement').value;
+            const res = document.getElementById('residence').value;
+            const nom = document.getElementById('nom').value;
+            const prenom = document.getElementById('prenom').value;
+            const email = document.getElementById('email').value;
+            const desc = document.getElementById('description').value;
+            const type = getTypeLabel(currentType);
+
+            const summary = document.getElementById('summary');
+            summary.innerHTML = `
+                <p><strong>Type :</strong> ${type}</p>
+                <p><strong>Arrondissement :</strong> ${arr}ᵉ</p>
+                <p><strong>Résidence :</strong> ${res}</p>
+                <p><strong>Nom :</strong> ${nom}</p>
+                <p><strong>Prénom :</strong> ${prenom}</p>
+                <p><strong>E-mail :</strong> ${email}</p>
+                <p><strong>Description :</strong> ${desc}</p>
+            `;
+        }
+
+        function submitForm() {
+            const arr = document.getElementById('arrondissement').value;
+            const res = document.getElementById('residence').value;
+            const nom = document.getElementById('nom').value;
+            const prenom = document.getElementById('prenom').value;
+            const email = document.getElementById('email').value;
+            const desc = document.getElementById('description').value;
+
+            const subject = `[${getTypeLabel(currentType)}] - Résidence ${res} (${arr}ᵉ)`;
+            const body = `Nom: ${nom}\nPrénom: ${prenom}\nE-mail: ${email}\nDescription: ${desc}\nRésidence: ${res}\nArrondissement: ${arr}ᵉ`;
+
+            const referentEmail = referents[res] || defaultEmail;
+
+            const mailto = `mailto:${referentEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            // Ouvrir directement le client e-mail
+            window.location.href = mailto;
+
+            // Afficher confirmation brièvement
+            document.getElementById('dynamic-form').classList.add('hidden');
+            document.getElementById('confirmation').classList.remove('hidden');
+
+            // Reset après envoi
+            setTimeout(() => {
+                document.getElementById('form-section').classList.add('hidden');
+                resetForm();
+            }, 3000); // Cache après 3 secondes
+        }
+
+        function searchReferents() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const list = document.getElementById('referents-list');
+            Array.from(list.children).forEach(item => {
+                item.style.display = item.textContent.toLowerCase().includes(query) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
